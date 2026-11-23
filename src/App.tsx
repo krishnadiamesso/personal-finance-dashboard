@@ -30,12 +30,15 @@ const pageSubTitles: Record<Page, string> = {
   goals: "Track your financial goals",
 };
 
+type Theme = "light" | "dark";
+
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>("dashboard");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [transactions, setTransactions] = useState<Transaction[]>(mockTransactions);
   const [budgets, setBudgets] = useState<Budget[]>(mockBudgets);
+  const [theme, setTheme] = useState<Theme>("light");
 
   const closeSidebar = useCallback(() => {
     setIsSidebarOpen(false);
@@ -101,7 +104,7 @@ function App() {
         )}
         {currentPage === "analytics" && <Analytics transactions={transactions} />}
 
-        {currentPage === "settings" && <Settings />}
+        {currentPage === "settings" && <Settings theme={theme} setTheme={setTheme} />}
       </main>
     </div>
   );

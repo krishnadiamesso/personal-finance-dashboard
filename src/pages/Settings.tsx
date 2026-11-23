@@ -1,6 +1,12 @@
-import { Database, Palette, Wallet } from "lucide-react";
+import { ChevronDown, Database, Palette, Wallet } from "lucide-react";
+type Theme = "light" | "dark";
 
-export default function Settings() {
+interface SettingsProps {
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+}
+
+export default function Settings({ theme, setTheme }: SettingsProps) {
   return (
     <div className="space-y-6">
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -11,9 +17,30 @@ export default function Settings() {
 
         <p className="mt-2 text-sm text-slate-500">Choose how the application looks.</p>
         <div className="mt-4 flex items-center justify-between gap-4">
-          <span className="text-sm font-medium text-slate-700">Theme</span>
+          <label
+            htmlFor="settings-theme"
+            className="flex h-10 items-center text-sm font-medium text-slate-700"
+          >
+            Theme
+          </label>
 
-          <span className="text-sm text-slate-500">Light</span>
+          <div className="relative">
+            <select
+              id="settings-theme"
+              value={theme}
+              onChange={(event) => setTheme(event.target.value as Theme)}
+              className="h-10 appearance-none rounded-lg border border-slate-200 bg-white pl-4 pr-12 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+            >
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-600"
+            />
+          </div>
         </div>
       </section>
 
