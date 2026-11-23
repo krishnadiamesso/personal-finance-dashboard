@@ -10,6 +10,7 @@ import type { Transaction } from "./types/transaction.ts";
 import Budgets from "./pages/Budgets.tsx";
 import type { Budget } from "./types/budget.ts";
 import Analytics from "./pages/Analytics.tsx";
+import Settings from "./pages/Settings.tsx";
 
 const pageTitles: Record<Page, string> = {
   dashboard: "Dashboard",
@@ -99,6 +100,8 @@ function App() {
           <Budgets transactions={transactions} budgets={budgets} setBudgets={setBudgets} />
         )}
         {currentPage === "analytics" && <Analytics transactions={transactions} />}
+
+        {currentPage === "settings" && <Settings />}
       </main>
     </div>
   );
