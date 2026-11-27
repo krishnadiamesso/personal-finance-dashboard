@@ -46,6 +46,8 @@ function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+
     if (!isSidebarOpen) return;
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -59,10 +61,10 @@ function App() {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isSidebarOpen, closeSidebar]);
+  }, [isSidebarOpen, closeSidebar, theme]);
 
   return (
-    <div className="flex min-h-screen bg-slate-100">
+    <div className="flex min-h-screen bg-slate-100 dark:bg-slate-950">
       <Sidebar
         currentPage={currentPage}
         onNavigate={(page) => {
@@ -90,7 +92,7 @@ function App() {
           aria-label="Open navigation"
           aria-expanded={isSidebarOpen}
           aria-controls="mobile-sidebar"
-          className="mb-4 rounded-lg p-2 text-slate-900 hover:bg-slate-200 md:hidden"
+          className="mb-4 rounded-lg p-2 text-slate-900 hover:bg-slate-200 dark:text-slate-100 dark:hover:bg-slate-800 md:hidden"
         >
           <Menu size={24} />
         </button>
