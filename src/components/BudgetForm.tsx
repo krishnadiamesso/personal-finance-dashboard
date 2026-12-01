@@ -109,25 +109,32 @@ export default function BudgetForm({
     }
   }
 
+  const inputClasses =
+    "w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:focus:border-indigo-400 dark:[color-scheme:dark]";
+
+  const labelClasses = "block text-sm font-medium text-slate-700 dark:text-slate-200";
+
+  const errorClasses = "text-sm text-red-600 dark:text-red-400";
+
   return (
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+      className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800"
     >
-      <h2 className="text-lg font-semibold text-slate-900">
+      <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
         {budget ? "Edit Budget" : "Create Budget"}
       </h2>
 
       <div className="space-y-1">
-        <label htmlFor="budget-category" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="budget-category" className={labelClasses}>
           Category
         </label>
 
         <select
           id="budget-category"
           required
-          className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          className={inputClasses}
           value={category}
           onChange={(event) => {
             const newCategory = event.target.value as ExpenseCategory;
@@ -144,14 +151,14 @@ export default function BudgetForm({
         </select>
 
         {errors.category && (
-          <p id="budget-category-error" role="alert" className="text-sm text-red-600">
+          <p id="budget-category-error" role="alert" className={errorClasses}>
             {errors.category}
           </p>
         )}
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="budget-limit" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="budget-limit" className={labelClasses}>
           Monthly Limit (CAD)
         </label>
 
@@ -162,21 +169,22 @@ export default function BudgetForm({
           min="0.01"
           step="0.01"
           placeholder="500.00"
-          className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          className={inputClasses}
           value={limit}
           onChange={(event) => setLimit(event.target.value)}
           aria-invalid={Boolean(errors.limit)}
           aria-describedby={errors.limit ? "budget-limit-error" : undefined}
         />
+
         {errors.limit && (
-          <p id="budget-limit-error" role="alert" className="text-sm text-red-600">
+          <p id="budget-limit-error" role="alert" className={errorClasses}>
             {errors.limit}
           </p>
         )}
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="budget-month" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="budget-month" className={labelClasses}>
           Month
         </label>
 
@@ -184,14 +192,15 @@ export default function BudgetForm({
           id="budget-month"
           type="month"
           required
-          className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          className={inputClasses}
           value={month}
           onChange={(event) => setMonth(event.target.value)}
           aria-invalid={Boolean(errors.month)}
           aria-describedby={errors.month ? "budget-month-error" : undefined}
         />
+
         {errors.month && (
-          <p id="budget-month-error" role="alert" className="text-sm text-red-600">
+          <p id="budget-month-error" role="alert" className={errorClasses}>
             {errors.month}
           </p>
         )}
@@ -199,7 +208,7 @@ export default function BudgetForm({
 
       <button
         type="submit"
-        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600"
       >
         {budget ? "Edit Budget" : "Create Budget"}
       </button>
