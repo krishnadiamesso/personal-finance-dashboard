@@ -52,7 +52,23 @@ function App() {
 
     return mockTransactions;
   });
-  const [budgets, setBudgets] = useState<Budget[]>(mockBudgets);
+  const [budgets, setBudgets] = useState<Budget[]>(() => {
+    const savedBudgets = localStorage.getItem("fintrack-budgets");
+
+    if (savedBudgets) {
+      try {
+        const parsed: unknown = JSON.parse(savedBudgets);
+
+        if (Array.isArray(parsed)) {
+          return parsed as Budget[];
+        }
+      } catch {
+        return mockBudgets;
+      }
+    }
+
+    return mockBudgets;
+  });
   const [theme, setTheme] = useState<Theme>(() => {
     const savedTheme = localStorage.getItem("fintrack-theme");
 
@@ -109,6 +125,11 @@ function App() {
   useEffect(() => {
     localStorage.setItem("fintrack-transactions", JSON.stringify(transactions));
   }, [transactions]);
+
+  // Persist the budgets
+  useEffect(() => {
+    localStorage.setItem("fintrack-budgets", JSON.stringify(budgets));
+  }, [budgets]);
 
   return (
     <div className="flex min-h-screen bg-slate-100 dark:bg-slate-950">
