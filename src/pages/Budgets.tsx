@@ -92,7 +92,7 @@ export default function Budgets({ transactions, budgets, setBudgets }: BudgetsPr
       <div>
         <label
           htmlFor="budget-filter-month"
-          className="block text-sm font-medium text-slate-700 dark:text-slate-200"
+          className="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-200"
         >
           Select month
         </label>
