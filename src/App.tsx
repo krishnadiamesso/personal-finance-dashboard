@@ -43,7 +43,15 @@ function App() {
 
     return savedTheme === "dark" ? "dark" : "light";
   });
-  const [currency, setCurrency] = useState<Currency>("CAD");
+  const [currency, setCurrency] = useState<Currency>(() => {
+    const savedCurrency = localStorage.getItem("fintrack-currency");
+
+    if (savedCurrency === "CAD" || savedCurrency === "USD" || savedCurrency === "EUR") {
+      return savedCurrency;
+    }
+
+    return "CAD";
+  });
 
   const closeSidebar = useCallback(() => {
     setIsSidebarOpen(false);
@@ -59,6 +67,11 @@ function App() {
   useEffect(() => {
     localStorage.setItem("fintrack-theme", theme);
   }, [theme]);
+
+  // Persist the selected currency
+  useEffect(() => {
+    localStorage.setItem("fintrack-currency", currency);
+  }, [currency]);
 
   // Handle closing the mobile sidebar with Escape
   useEffect(() => {
