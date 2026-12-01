@@ -11,7 +11,13 @@ interface BudgetsProps {
 }
 
 export default function Budgets({ transactions, budgets, setBudgets }: BudgetsProps) {
-  const [selectedMonth, setSelectedMonth] = useState("2026-11");
+  const [selectedMonth, setSelectedMonth] = useState(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+
+    return `${year}-${month}`;
+  });
   const [editingBudget, setEditingBudget] = useState<Budget | null>(null);
 
   const filteredBudgets = budgets.filter((budget) => budget.month === selectedMonth);
