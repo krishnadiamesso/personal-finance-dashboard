@@ -39,7 +39,7 @@ export default function Sidebar({ currentPage, onNavigate, isOpen, onClose }: Si
   return (
     <aside
       id="mobile-sidebar"
-      className={`fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 p-4 text-white transition-transform duration-300
+      className={`fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 dark:bg-slate-950 dark:border-r dark:border-slate-800 p-4 text-white transition-transform duration-300
     md:static md:visible md:translate-x-0 ${isOpen ? "visible translate-x-0" : "invisible -translate-x-full"}`}
     >
       <button
@@ -65,7 +65,7 @@ export default function Sidebar({ currentPage, onNavigate, isOpen, onClose }: Si
               aria-current={isActive ? "page" : undefined}
               className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition-colors
               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400
-              ${isActive ? "bg-slate-700 text-white" : "text-slate-300 hover:bg-slate-800"}`}
+              ${isActive ? "bg-slate-700 dark:bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800 dark:hover:bg-slate-800"}`}
             >
               <Icon size={20} />
               <span>{item.label}</span>
