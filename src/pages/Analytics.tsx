@@ -92,18 +92,19 @@ export default function Analytics({ transactions }: AnalyticsProps) {
   return (
     <div className="space-y-6">
       {!isInvalidRange && (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Analyzing {filteredTransactions.length} transactions
         </p>
       )}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Date range</h2>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Date range</h2>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1">
             <label
               htmlFor="analytics-start-date"
-              className="block text-sm font-medium text-slate-700"
+              className="block text-sm font-medium text-slate-700 dark:text-slate-200"
             >
               Start date
             </label>
@@ -115,14 +116,14 @@ export default function Analytics({ transactions }: AnalyticsProps) {
               onChange={(event) => setStartDate(event.target.value)}
               aria-invalid={isInvalidRange}
               aria-describedby={isInvalidRange ? "analytics-date-error" : undefined}
-              className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:focus:border-indigo-400 dark:scheme:dark"
             />
           </div>
 
           <div className="space-y-1">
             <label
               htmlFor="analytics-end-date"
-              className="block text-sm font-medium text-slate-700"
+              className="block text-sm font-medium text-slate-700 dark:text-slate-200"
             >
               End date
             </label>
@@ -134,49 +135,63 @@ export default function Analytics({ transactions }: AnalyticsProps) {
               onChange={(event) => setEndDate(event.target.value)}
               aria-invalid={isInvalidRange}
               aria-describedby={isInvalidRange ? "analytics-date-error" : undefined}
-              className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:focus:border-indigo-400 dark:scheme:dark"
             />
           </div>
         </div>
+
         {isInvalidRange && (
-          <p id="analytics-date-error" role="alert" className="mt-3 text-sm text-red-600">
+          <p
+            id="analytics-date-error"
+            role="alert"
+            className="mt-3 text-sm text-red-600 dark:text-red-400"
+          >
             Start date must not be later than end date.
           </p>
         )}
+
         <button
           type="button"
           onClick={() => {
             setStartDate("");
             setEndDate("");
           }}
-          className="mt-4 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="mt-4 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
         >
           Clear dates
         </button>
       </section>
+
       {!isInvalidRange && (
         <>
           <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {summaryCards.map((summaryCard) => (
               <div
                 key={summaryCard.title}
-                className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+                className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800"
               >
-                <h2 className="text-sm font-medium text-slate-500">{summaryCard.title}</h2>
-                <p className="mt-2 text-2xl font-semibold text-slate-900">{summaryCard.value}</p>
+                <h2 className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                  {summaryCard.title}
+                </h2>
+
+                <p className="mt-2 text-2xl font-semibold text-slate-900 dark:text-slate-100">
+                  {summaryCard.value}
+                </p>
               </div>
             ))}
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-slate-900">Income vs. Expenses</h2>
+          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              Income vs. Expenses
+            </h2>
 
             {chartData.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500">
+              <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
                 No transaction data available for this chart.
               </p>
             ) : (
-              <div className="mt-6 h-80 w-full">
+              <div className="mt-6 h-80 w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={chartData}
@@ -189,10 +204,8 @@ export default function Analytics({ transactions }: AnalyticsProps) {
                       bottom: 5,
                     }}
                   >
-                    {/* Grid lines background */}
                     <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
 
-                    {/* X Axis bound to the 'month' property of the dataset */}
                     <XAxis
                       dataKey="month"
                       tickLine={false}
@@ -200,20 +213,16 @@ export default function Analytics({ transactions }: AnalyticsProps) {
                       tick={{ fill: "#64748b", fontSize: 12 }}
                     />
 
-                    {/* Y Axis automatically scales based on data values */}
                     <YAxis
                       tickLine={false}
                       axisLine={false}
                       tick={{ fill: "#64748b", fontSize: 12 }}
                     />
 
-                    {/* Interactive hover tooltip */}
                     <Tooltip cursor={{ fill: "rgba(0, 0, 0, 0.05)" }} />
 
-                    {/* Chart legend */}
                     <Legend position="bottom" height={36} iconType="circle" />
 
-                    {/* Bar Data Series */}
                     <Bar
                       dataKey="income"
                       fill="#6366f1"
@@ -221,6 +230,7 @@ export default function Analytics({ transactions }: AnalyticsProps) {
                       radius={[4, 4, 0, 0]}
                       name="Income"
                     />
+
                     <Bar
                       dataKey="expenses"
                       fill="#f59e0b"
@@ -234,13 +244,17 @@ export default function Analytics({ transactions }: AnalyticsProps) {
             )}
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-slate-900">Spending by Category</h2>
+          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              Spending by Category
+            </h2>
 
             {categoryChartData.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500">No expense data available.</p>
+              <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+                No expense data available.
+              </p>
             ) : (
-              <div className="mt-6 h-80 w-full">
+              <div className="mt-6 h-80 w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
