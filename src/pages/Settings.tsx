@@ -1,12 +1,15 @@
 import { ChevronDown, Database, Palette, Wallet } from "lucide-react";
 type Theme = "light" | "dark";
+type Currency = "CAD" | "USD" | "EUR";
 
 interface SettingsProps {
   theme: Theme;
   setTheme: (theme: Theme) => void;
+  currency: Currency;
+  setCurrency: (currency: Currency) => void;
 }
 
-export default function Settings({ theme, setTheme }: SettingsProps) {
+export default function Settings({ theme, setTheme, currency, setCurrency }: SettingsProps) {
   return (
     <div className="space-y-6">
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
@@ -56,11 +59,31 @@ export default function Settings({ theme, setTheme }: SettingsProps) {
           Choose your preferred currency.
         </p>
         <div className="mt-4 flex items-center justify-between gap-4">
-          <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
+          <label
+            htmlFor="settings-currency"
+            className="flex h-10 items-center text-sm font-medium text-slate-700 dark:text-slate-200"
+          >
             Display currency
-          </span>
+          </label>
 
-          <span className="text-sm text-slate-500 dark:text-slate-400">CAD — Canadian Dollar</span>
+          <div className="relative">
+            <select
+              id="settings-currency"
+              value={currency}
+              onChange={(event) => setCurrency(event.target.value as Currency)}
+              className="h-10 appearance-none rounded-lg border border-slate-200 bg-white pl-4 pr-12 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:focus:border-indigo-400"
+            >
+              <option value="CAD">CAD - Canadian Dollar</option>
+              <option value="USD">USD - US Dollar</option>
+              <option value="EUR">EUR - Euro</option>
+            </select>
+
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-300"
+            />
+          </div>
         </div>
       </section>
 

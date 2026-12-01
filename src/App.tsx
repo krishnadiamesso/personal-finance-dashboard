@@ -31,6 +31,7 @@ const pageSubTitles: Record<Page, string> = {
 };
 
 type Theme = "light" | "dark";
+type Currency = "CAD" | "USD" | "EUR";
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>("dashboard");
@@ -43,6 +44,7 @@ function App() {
 
     return savedTheme === "dark" ? "dark" : "light";
   });
+  const [currency, setCurrency] = useState<Currency>("CAD");
 
   const closeSidebar = useCallback(() => {
     setIsSidebarOpen(false);
@@ -119,7 +121,14 @@ function App() {
         )}
         {currentPage === "analytics" && <Analytics transactions={transactions} />}
 
-        {currentPage === "settings" && <Settings theme={theme} setTheme={setTheme} />}
+        {currentPage === "settings" && (
+          <Settings
+            theme={theme}
+            setTheme={setTheme}
+            currency={currency}
+            setCurrency={setCurrency}
+          />
+        )}
       </main>
     </div>
   );
