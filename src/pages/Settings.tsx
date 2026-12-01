@@ -1,7 +1,6 @@
 import { ChevronDown, Database, Palette, Wallet } from "lucide-react";
 import type { Currency } from "../types/currency.ts";
-
-type Theme = "light" | "dark";
+import type { Theme } from "../types/theme.ts";
 
 interface SettingsProps {
   theme: Theme;

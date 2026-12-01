@@ -12,6 +12,7 @@ import type { Budget } from "./types/budget.ts";
 import Analytics from "./pages/Analytics.tsx";
 import Settings from "./pages/Settings.tsx";
 import type { Currency } from "./types/currency.ts";
+import type { Theme } from "./types/theme.ts";
 
 const pageTitles: Record<Page, string> = {
   dashboard: "Dashboard",
@@ -30,8 +31,6 @@ const pageSubTitles: Record<Page, string> = {
   settings: "Customize your preferences",
   goals: "Track your financial goals",
 };
-
-type Theme = "light" | "dark";
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>("dashboard");
