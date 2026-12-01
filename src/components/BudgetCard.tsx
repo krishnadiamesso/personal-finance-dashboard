@@ -35,11 +35,13 @@ export default function BudgetCard({
   const categoryName = budget.category.charAt(0).toUpperCase() + budget.category.slice(1);
 
   return (
-    <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-slate-900">{categoryName}</h3>
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{categoryName}</h3>
 
-        <span className="text-sm font-medium text-slate-600">{percentage.toFixed(1)}% used</span>
+        <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+          {percentage.toFixed(1)}% used
+        </span>
       </div>
 
       <div
@@ -49,7 +51,7 @@ export default function BudgetCard({
         aria-valuemax={100}
         aria-valuenow={progressWidth}
         aria-valuetext={`${percentage.toFixed(1)}% of budget used`}
-        className="h-3 overflow-hidden rounded-full bg-slate-100"
+        className="h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700"
       >
         <div
           className={`h-full rounded-full transition-all duration-300 ${progressColor}`}
@@ -59,16 +61,20 @@ export default function BudgetCard({
 
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs text-slate-500">Spent</p>
-          <p className="text-base font-semibold text-slate-900">{formatCurrency(spent)}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Spent</p>
+          <p className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            {formatCurrency(spent)}
+          </p>
         </div>
 
         <div className="text-right">
-          <p className="text-xs text-slate-500">{isOverBudget ? "Over budget" : "Remaining"}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {isOverBudget ? "Over budget" : "Remaining"}
+          </p>
 
           <p
             className={`text-base font-semibold ${
-              isOverBudget ? "text-red-600" : "text-slate-900"
+              isOverBudget ? "text-red-600 dark:text-red-400" : "text-slate-900 dark:text-slate-100"
             }`}
           >
             {formatCurrency(Math.abs(remaining))}
@@ -76,8 +82,10 @@ export default function BudgetCard({
         </div>
       </div>
 
-      <div className="border-t border-slate-100 pt-3">
-        <p className="text-xs text-slate-500">Monthly limit: {formatCurrency(budget.limit)}</p>
+      <div className="border-t border-slate-100 pt-3 dark:border-slate-700">
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Monthly limit: {formatCurrency(budget.limit)}
+        </p>
       </div>
 
       <div className="flex items-center justify-end gap-2">
@@ -85,16 +93,17 @@ export default function BudgetCard({
           type="button"
           onClick={() => onEditBudget?.(budget)}
           disabled={!onEditBudget}
-          className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-50 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-50 disabled:opacity-50 dark:text-indigo-400 dark:hover:bg-indigo-900/30"
         >
           <Pencil size={16} aria-hidden="true" />
           Edit Budget
         </button>
+
         <button
           type="button"
           onClick={() => onDeleteBudget?.(budget)}
           disabled={!onDeleteBudget}
-          className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-900/30"
         >
           <Trash2 size={16} aria-hidden="true" />
           Delete
