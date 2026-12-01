@@ -52,10 +52,12 @@ export default function IncomeExpenseChart({ transactions }: IncomeExpenseChartP
     }));
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="mb-6 text-lg font-semibold text-slate-900">Income vs Expenses</h2>
+    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+      <h2 className="mb-6 text-lg font-semibold text-slate-900 dark:text-slate-100">
+        Income vs Expenses
+      </h2>
 
-      <div className="h-80">
+      <div className="h-80 min-w-0">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
