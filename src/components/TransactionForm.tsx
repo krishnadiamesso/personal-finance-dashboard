@@ -141,18 +141,25 @@ export function TransactionForm({
 
   const availableCategories = type === "income" ? incomeCategories : expenseCategories;
 
+  const inputClasses =
+    "w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-indigo-400 dark:[color-scheme:dark]";
+
+  const labelClasses = "block text-sm font-medium text-slate-700 dark:text-slate-200";
+
+  const errorClasses = "text-sm text-red-600 dark:text-red-400";
+
   return (
     <form
-      className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+      className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800"
       noValidate
       onSubmit={handleSubmit}
     >
-      <h2 className="text-lg font-semibold text-slate-900">
+      <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
         {transaction ? "Edit Transaction" : "Add Transaction"}
       </h2>
 
       <div className="space-y-1">
-        <label htmlFor="description" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="description" className={labelClasses}>
           Description
         </label>
 
@@ -161,7 +168,7 @@ export function TransactionForm({
           type="text"
           required
           placeholder="e.g. Grocery shopping"
-          className="w-full rounded-lg border border-slate-200 px-4 py-2 focus:border-indigo-500 focus:outline-none"
+          className={inputClasses}
           value={description}
           onChange={(event) => setDescription(event.target.value)}
           aria-invalid={Boolean(errors.description)}
@@ -169,16 +176,17 @@ export function TransactionForm({
         />
 
         {errors.description && (
-          <p id="description-error" role="alert" className="text-sm text-red-600">
+          <p id="description-error" role="alert" className={errorClasses}>
             {errors.description}
           </p>
         )}
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="amount" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="amount" className={labelClasses}>
           Amount
         </label>
+
         <input
           id="amount"
           type="number"
@@ -186,27 +194,29 @@ export function TransactionForm({
           min="0.01"
           step="0.01"
           placeholder="0.00"
-          className="w-full rounded-lg border border-slate-200 px-4 py-2 focus:border-indigo-500 focus:outline-none"
+          className={inputClasses}
           value={amount}
           onChange={(event) => setAmount(event.target.value)}
           aria-invalid={Boolean(errors.amount)}
           aria-describedby={errors.amount ? "amount-error" : undefined}
         />
+
         {errors.amount && (
-          <p id="amount-error" role="alert" className="text-sm text-red-600">
+          <p id="amount-error" role="alert" className={errorClasses}>
             {errors.amount}
           </p>
         )}
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="type" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="type" className={labelClasses}>
           Type
         </label>
+
         <select
           id="type"
           required
-          className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 focus:border-indigo-500 focus:outline-none"
+          className={inputClasses}
           value={type}
           onChange={(event) => {
             const newType = event.target.value as TransactionType;
@@ -219,21 +229,23 @@ export function TransactionForm({
           <option value="income">Income</option>
           <option value="expense">Expense</option>
         </select>
+
         {errors.type && (
-          <p id="type-error" role="alert" className="text-sm text-red-600">
+          <p id="type-error" role="alert" className={errorClasses}>
             {errors.type}
           </p>
         )}
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="category" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="category" className={labelClasses}>
           Category
         </label>
+
         <select
           id="category"
           required
-          className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 focus:border-indigo-500 focus:outline-none"
+          className={inputClasses}
           value={category}
           onChange={(event) => {
             const newCategory = event.target.value as TransactionCategory;
@@ -248,29 +260,32 @@ export function TransactionForm({
             </option>
           ))}
         </select>
+
         {errors.category && (
-          <p id="category-error" role="alert" className="text-sm text-red-600">
+          <p id="category-error" role="alert" className={errorClasses}>
             {errors.category}
           </p>
         )}
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="date" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="date" className={labelClasses}>
           Date
         </label>
+
         <input
           id="date"
           type="date"
           required
-          className="w-full rounded-lg border border-slate-200 px-4 py-2 focus:border-indigo-500 focus:outline-none"
+          className={inputClasses}
           value={date}
           onChange={(event) => setDate(event.target.value)}
           aria-invalid={Boolean(errors.date)}
           aria-describedby={errors.date ? "date-error" : undefined}
         />
+
         {errors.date && (
-          <p id="date-error" role="alert" className="text-sm text-red-600">
+          <p id="date-error" role="alert" className={errorClasses}>
             {errors.date}
           </p>
         )}
@@ -278,7 +293,7 @@ export function TransactionForm({
 
       <button
         type="submit"
-        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600"
       >
         {transaction ? "Edit Transaction" : "Add Transaction"}
       </button>
