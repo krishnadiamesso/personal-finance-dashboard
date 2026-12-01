@@ -36,7 +36,22 @@ function App() {
   const [currentPage, setCurrentPage] = useState<Page>("dashboard");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const [transactions, setTransactions] = useState<Transaction[]>(mockTransactions);
+  const [transactions, setTransactions] = useState<Transaction[]>(() => {
+    const savedTransactions = localStorage.getItem("fintrack-transactions");
+
+    if (savedTransactions) {
+      try {
+        const parsed: unknown = JSON.parse(savedTransactions);
+        if (Array.isArray(parsed)) {
+          return parsed as Transaction[];
+        }
+      } catch {
+        return mockTransactions;
+      }
+    }
+
+    return mockTransactions;
+  });
   const [budgets, setBudgets] = useState<Budget[]>(mockBudgets);
   const [theme, setTheme] = useState<Theme>(() => {
     const savedTheme = localStorage.getItem("fintrack-theme");
@@ -89,6 +104,11 @@ function App() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isSidebarOpen, closeSidebar]);
+
+  // Persist the transactions
+  useEffect(() => {
+    localStorage.setItem("fintrack-transactions", JSON.stringify(transactions));
+  }, [transactions]);
 
   return (
     <div className="flex min-h-screen bg-slate-100 dark:bg-slate-950">
