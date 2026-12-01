@@ -38,16 +38,29 @@ function App() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [transactions, setTransactions] = useState<Transaction[]>(mockTransactions);
   const [budgets, setBudgets] = useState<Budget[]>(mockBudgets);
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>(() => {
+    const savedTheme = localStorage.getItem("fintrack-theme");
+
+    return savedTheme === "dark" ? "dark" : "light";
+  });
 
   const closeSidebar = useCallback(() => {
     setIsSidebarOpen(false);
     menuButtonRef.current?.focus();
   }, []);
 
+  // Apply the selected theme
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
+  // Persist the selected theme
+  useEffect(() => {
+    localStorage.setItem("fintrack-theme", theme);
+  }, [theme]);
+
+  // Handle closing the mobile sidebar with Escape
+  useEffect(() => {
     if (!isSidebarOpen) return;
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -61,7 +74,7 @@ function App() {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isSidebarOpen, closeSidebar, theme]);
+  }, [isSidebarOpen, closeSidebar]);
 
   return (
     <div className="flex min-h-screen bg-slate-100 dark:bg-slate-950">
