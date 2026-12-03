@@ -13,6 +13,7 @@ import Analytics from "./pages/Analytics.tsx";
 import Settings from "./pages/Settings.tsx";
 import type { Currency } from "./types/currency.ts";
 import type { Theme } from "./types/theme.ts";
+import { useLocalStorage } from "./hooks/useLocalStorage.ts";
 
 const pageTitles: Record<Page, string> = {
   dashboard: "Dashboard",
@@ -36,39 +37,11 @@ function App() {
   const [currentPage, setCurrentPage] = useState<Page>("dashboard");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const [transactions, setTransactions] = useState<Transaction[]>(() => {
-    const savedTransactions = localStorage.getItem("fintrack-transactions");
-
-    if (savedTransactions) {
-      try {
-        const parsed: unknown = JSON.parse(savedTransactions);
-        if (Array.isArray(parsed)) {
-          return parsed as Transaction[];
-        }
-      } catch {
-        return mockTransactions;
-      }
-    }
-
-    return mockTransactions;
-  });
-  const [budgets, setBudgets] = useState<Budget[]>(() => {
-    const savedBudgets = localStorage.getItem("fintrack-budgets");
-
-    if (savedBudgets) {
-      try {
-        const parsed: unknown = JSON.parse(savedBudgets);
-
-        if (Array.isArray(parsed)) {
-          return parsed as Budget[];
-        }
-      } catch {
-        return mockBudgets;
-      }
-    }
-
-    return mockBudgets;
-  });
+  const [transactions, setTransactions] = useLocalStorage<Transaction[]>(
+    "fintrack-transactions",
+    mockTransactions,
+  );
+  const [budgets, setBudgets] = useLocalStorage<Budget[]>("fintrack-budgets", mockBudgets);
   const [theme, setTheme] = useState<Theme>(() => {
     const savedTheme = localStorage.getItem("fintrack-theme");
 
@@ -120,16 +93,6 @@ function App() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isSidebarOpen, closeSidebar]);
-
-  // Persist the transactions
-  useEffect(() => {
-    localStorage.setItem("fintrack-transactions", JSON.stringify(transactions));
-  }, [transactions]);
-
-  // Persist the budgets
-  useEffect(() => {
-    localStorage.setItem("fintrack-budgets", JSON.stringify(budgets));
-  }, [budgets]);
 
   return (
     <div className="flex min-h-screen bg-slate-100 dark:bg-slate-950">
