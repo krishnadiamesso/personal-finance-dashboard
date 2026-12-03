@@ -7,9 +7,16 @@ interface SettingsProps {
   setTheme: (theme: Theme) => void;
   currency: Currency;
   setCurrency: (currency: Currency) => void;
+  onClearData: () => void;
 }
 
-export default function Settings({ theme, setTheme, currency, setCurrency }: SettingsProps) {
+export default function Settings({
+  theme,
+  setTheme,
+  currency,
+  setCurrency,
+  onClearData,
+}: SettingsProps) {
   return (
     <div className="space-y-6">
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
@@ -101,8 +108,8 @@ export default function Settings({ theme, setTheme, currency, setCurrency }: Set
 
         <button
           type="button"
-          disabled
           className="mt-4 rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-900 dark:text-red-400"
+          onClick={onClearData}
         >
           Clear all data
         </button>

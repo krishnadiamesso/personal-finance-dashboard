@@ -94,6 +94,17 @@ function App() {
     };
   }, [isSidebarOpen, closeSidebar]);
 
+  function handleClearData() {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete all transactions and budgets? This action cannot be undone.",
+    );
+
+    if (!confirmed) return;
+
+    setTransactions([]);
+    setBudgets([]);
+  }
+
   return (
     <div className="flex min-h-screen bg-slate-100 dark:bg-slate-950">
       <Sidebar
@@ -143,6 +154,7 @@ function App() {
             setTheme={setTheme}
             currency={currency}
             setCurrency={setCurrency}
+            onClearData={handleClearData}
           />
         )}
       </main>
