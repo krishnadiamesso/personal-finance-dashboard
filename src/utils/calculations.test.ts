@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  calculateSavingsRate,
   calculateTotalBalance,
   calculateTotalExpenses,
   calculateTotalIncome,
@@ -173,5 +174,87 @@ describe("calculateTotalBalance", () => {
         },
       ]),
     ).toBe(250000);
+  });
+});
+
+describe("calculateSavingsRate", () => {
+  it("returns zero for an empty array", () => {
+    expect(calculateSavingsRate([])).toBe(0);
+  });
+
+  it("calculates the savings rate correctly", () => {
+    expect(
+      calculateSavingsRate([
+        {
+          id: "1",
+          description: "Monthly Salary",
+          amount: 500000,
+          type: "income",
+          category: "salary",
+          date: "2026-11-01",
+        },
+        {
+          id: "2",
+          description: "Apartment Rent",
+          amount: 150000,
+          type: "expense",
+          category: "housing",
+          date: "2026-11-02",
+        },
+      ]),
+    ).toBe(70);
+  });
+
+  it("returns 100 when there are no expenses", () => {
+    expect(
+      calculateSavingsRate([
+        {
+          id: "1",
+          description: "Monthly Salary",
+          amount: 250000,
+          type: "income",
+          category: "salary",
+          date: "2026-11-01",
+        },
+      ]),
+    ).toBe(100);
+  });
+
+  it("returns a negative savings rate when expenses exceed income", () => {
+    expect(
+      calculateSavingsRate([
+        {
+          id: "1",
+          description: "Freelance Income",
+          amount: 100000,
+          type: "income",
+          category: "freelance",
+          date: "2026-11-01",
+        },
+        {
+          id: "2",
+          description: "Apartment Rent",
+          amount: 150000,
+          type: "expense",
+          category: "housing",
+          date: "2026-11-02",
+        },
+      ]),
+    ).toBe(-50);
+  });
+
+  it("returns zero when there are expenses but no income", () => {
+    expect(
+      calculateSavingsRate([
+        {
+          id: "1",
+          description: "Groceries",
+          amount: 12550,
+          type: "expense",
+          category: "food",
+          date: "2026-11-03",
+        },
+      ]),
+    ).toBe(0);
   });
 });
