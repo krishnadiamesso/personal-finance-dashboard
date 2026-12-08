@@ -1,0 +1,106 @@
+import { describe, it, expect } from "vitest";
+import { calculateTotalExpenses, calculateTotalIncome } from "./calculations.ts";
+
+describe("calculateTotalIncome", () => {
+  it("returns zero for an empty array", () => {
+    expect(calculateTotalIncome([])).toBe(0);
+  });
+
+  it("sums multiple income transactions correctly.", () => {
+    expect(
+      calculateTotalIncome([
+        {
+          id: "1",
+          description: "Monthly Salary",
+          amount: 500000,
+          type: "income",
+          category: "salary",
+          date: "2026-11-01",
+        },
+        {
+          id: "2",
+          description: "Apartment Rent",
+          amount: 150000,
+          type: "expense",
+          category: "housing",
+          date: "2026-11-02",
+        },
+        {
+          id: "4",
+          description: "Dividend from investments",
+          amount: 95500,
+          type: "income",
+          category: "investment",
+          date: "2026-10-09",
+        },
+      ]),
+    ).toBe(595500);
+  });
+
+  it("ignores expense transactions", () => {
+    expect(
+      calculateTotalIncome([
+        {
+          id: "2",
+          description: "Apartment Rent",
+          amount: 150000,
+          type: "expense",
+          category: "housing",
+          date: "2026-11-02",
+        },
+      ]),
+    ).toBe(0);
+  });
+});
+
+describe("calculateTotalExpenses", () => {
+  it("returns zero for an empty array", () => {
+    expect(calculateTotalExpenses([])).toBe(0);
+  });
+
+  it("sums multiple expenses correctly", () => {
+    expect(
+      calculateTotalExpenses([
+        {
+          id: "1",
+          description: "Monthly Salary",
+          amount: 500000,
+          type: "income",
+          category: "salary",
+          date: "2026-11-01",
+        },
+        {
+          id: "2",
+          description: "Apartment Rent",
+          amount: 150000,
+          type: "expense",
+          category: "housing",
+          date: "2026-11-02",
+        },
+        {
+          id: "3",
+          description: "Groceries",
+          amount: 12550,
+          type: "expense",
+          category: "food",
+          date: "2026-11-03",
+        },
+      ]),
+    ).toBe(162550);
+  });
+
+  it("ignores income transactions", () => {
+    expect(
+      calculateTotalExpenses([
+        {
+          id: "1",
+          description: "Monthly Salary",
+          amount: 500000,
+          type: "income",
+          category: "salary",
+          date: "2026-11-01",
+        },
+      ]),
+    ).toBe(0);
+  });
+});
