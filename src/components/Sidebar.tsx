@@ -1,7 +1,7 @@
 import {
   ArrowLeftRight,
   ChartNoAxesColumn,
-  Goal,
+  // Goal,
   LayoutDashboard,
   Settings,
   Wallet,
@@ -24,7 +24,7 @@ const navigationItems = [
   { id: "budgets", label: "Budgets", icon: Wallet },
   { id: "analytics", label: "Analytics", icon: ChartNoAxesColumn },
   { id: "settings", label: "Settings", icon: Settings },
-  { id: "goals", label: "Goals", icon: Goal },
+  // { id: "goals", label: "Goals", icon: Goal },
 ] as const;
 
 export default function Sidebar({ currentPage, onNavigate, isOpen, onClose }: SidebarProps) {
