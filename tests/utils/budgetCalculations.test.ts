@@ -3,9 +3,9 @@ import {
   calculateBudgetSpent,
   calculateBudgetRemaining,
   calculateBudgetPercentage,
-} from "./budgetCalculations.ts";
-import type { Budget } from "../types/budget.ts";
-import type { Transaction } from "../types/transaction.ts";
+} from "../../src/utils/budgetCalculations.ts";
+import type { Budget } from "../../src/types/budget.ts";
+import type { Transaction } from "../../src/types/transaction.ts";
 
 const budget: Budget = {
   id: "budget-1",

@@ -3,8 +3,8 @@ import {
   calculateMonthlySummary,
   calculateSpendingByCategory,
   filterTransactionsByDate,
-} from "./analyticsCalculations.ts";
-import type { Transaction } from "../types/transaction.ts";
+} from "../../src/utils/analyticsCalculations.ts";
+import type { Transaction } from "../../src/types/transaction.ts";
 
 const transactions: Transaction[] = [
   {

@@ -4,7 +4,7 @@ import {
   calculateTotalBalance,
   calculateTotalExpenses,
   calculateTotalIncome,
-} from "./calculations.ts";
+} from "../../src/utils/calculations.ts";
 
 describe("calculateTotalIncome", () => {
   it("returns zero for an empty array", () => {

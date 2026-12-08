@@ -1,8 +1,8 @@
 import { afterEach, describe, it, expect, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import TransactionTable from "./TransactionTable.tsx";
-import type { Transaction } from "../types/transaction.ts";
+import TransactionTable from "../../src/components/TransactionTable.tsx";
+import type { Transaction } from "../../src/types/transaction.ts";
 
 afterEach(() => {
   cleanup();

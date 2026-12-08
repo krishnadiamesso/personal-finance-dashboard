@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import Header from "./Header.tsx";
+import Header from "../../src/components/Header.tsx";
 
 describe("Header", () => {
   it("renders the title", () => {

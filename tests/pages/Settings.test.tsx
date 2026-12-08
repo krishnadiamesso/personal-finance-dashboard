@@ -1,6 +1,6 @@
 import { afterEach, describe, it, vi, expect } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import Settings from "./Settings.tsx";
+import Settings from "../../src/pages/Settings.tsx";
 import userEvent from "@testing-library/user-event";
 
 afterEach(() => {

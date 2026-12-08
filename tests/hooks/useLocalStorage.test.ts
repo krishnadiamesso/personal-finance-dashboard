@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { useLocalStorage } from "./useLocalStorage.ts";
+import { useLocalStorage } from "../../src/hooks/useLocalStorage.ts";
 
 beforeEach(() => {
   localStorage.clear();

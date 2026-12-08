@@ -1,9 +1,9 @@
 import { afterEach, describe, it, expect, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import BudgetCard from "./BudgetCard.tsx";
-import type { Budget } from "../types/budget.ts";
-import type { Transaction } from "../types/transaction.ts";
+import BudgetCard from "../../src/components/BudgetCard.tsx";
+import type { Budget } from "../../src/types/budget.ts";
+import type { Transaction } from "../../src/types/transaction.ts";
 
 afterEach(() => {
   cleanup();

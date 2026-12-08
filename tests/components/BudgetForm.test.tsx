@@ -1,8 +1,8 @@
 import { afterEach, describe, it, expect, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import BudgetForm from "./BudgetForm.tsx";
-import type { Budget } from "../types/budget.ts";
+import BudgetForm from "../../src/components/BudgetForm.tsx";
+import type { Budget } from "../../src/types/budget.ts";
 
 afterEach(() => {
   cleanup();

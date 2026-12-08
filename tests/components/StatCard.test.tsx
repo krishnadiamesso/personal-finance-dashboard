@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import StatCard from "./StatCard.tsx";
+import StatCard from "../../src/components/StatCard.tsx";
 import { DollarSign } from "lucide-react";
 import { render, screen } from "@testing-library/react";
 

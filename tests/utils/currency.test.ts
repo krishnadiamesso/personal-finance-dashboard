@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatCurrency } from "./currency.ts";
+import { formatCurrency } from "../../src/utils/currency.ts";
 
 describe("formatCurrency", () => {
   it("formats zero cents as $0.00", () => {
