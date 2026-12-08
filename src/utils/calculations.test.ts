@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { calculateTotalExpenses, calculateTotalIncome } from "./calculations.ts";
+import {
+  calculateTotalBalance,
+  calculateTotalExpenses,
+  calculateTotalIncome,
+} from "./calculations.ts";
 
 describe("calculateTotalIncome", () => {
   it("returns zero for an empty array", () => {
@@ -102,5 +106,72 @@ describe("calculateTotalExpenses", () => {
         },
       ]),
     ).toBe(0);
+  });
+});
+
+describe("calculateTotalBalance", () => {
+  it("returns zero for an empty array", () => {
+    expect(calculateTotalBalance([])).toBe(0);
+  });
+
+  it("calculates a positive balance", () => {
+    expect(
+      calculateTotalBalance([
+        {
+          id: "1",
+          description: "Monthly Salary",
+          amount: 500000,
+          type: "income",
+          category: "salary",
+          date: "2026-11-01",
+        },
+        {
+          id: "2",
+          description: "Apartment Rent",
+          amount: 150000,
+          type: "expense",
+          category: "housing",
+          date: "2026-11-02",
+        },
+      ]),
+    ).toBe(350000);
+  });
+
+  it("calculates a negative balance", () => {
+    expect(
+      calculateTotalBalance([
+        {
+          id: "1",
+          description: "Freelance Income",
+          amount: 100000,
+          type: "income",
+          category: "freelance",
+          date: "2026-11-01",
+        },
+        {
+          id: "2",
+          description: "Apartment Rent",
+          amount: 175000,
+          type: "expense",
+          category: "housing",
+          date: "2026-11-02",
+        },
+      ]),
+    ).toBe(-75000);
+  });
+
+  it("returns the full income amount when there are no expenses", () => {
+    expect(
+      calculateTotalBalance([
+        {
+          id: "1",
+          description: "Monthly Salary",
+          amount: 250000,
+          type: "income",
+          category: "salary",
+          date: "2026-11-01",
+        },
+      ]),
+    ).toBe(250000);
   });
 });
