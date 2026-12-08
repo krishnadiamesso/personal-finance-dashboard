@@ -1,0 +1,29 @@
+service: fintrack
+
+image: krishnadiamesso/fintrack
+
+servers:
+  web:
+    hosts:
+      - 46.62.247.235
+    options:
+      memory: 256m
+
+registry:
+  server: ghcr.io
+  username: krishnadiamesso
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64
+
+proxy:
+  ssl: true
+  host: fintrack.krishnadiamesso.dev
+  app_port: 80
+
+healthcheck:
+  path: /
+  port: 80
+  interval: 10
