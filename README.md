@@ -1,73 +1,70 @@
-# React + TypeScript + Vite
+# FinTrack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal finance dashboard for tracking income, expenses, budgets, and spending analytics. Built with React 19 and TypeScript, with all data stored locally in the browser.
 
-Currently, two official plugins are available:
+**Live:** [fintrack.krishnadiamesso.dev](https://fintrack.krishnadiamesso.dev)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Dashboard** — Balance, income, expenses, savings rate, and an income vs. expenses chart
+- **Transactions** — Add, edit, delete with search, type/category filtering, and sorting
+- **Budgets** — Monthly spending limits per category with progress tracking and over-budget alerts
+- **Analytics** — Summary metrics, charts, and date range filtering
+- **Settings** — Light/dark theme, multi-currency (CAD, USD, EUR), data management
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19, TypeScript, Vite
+- Tailwind CSS 4
+- Recharts
+- Vitest + Testing Library
+- Playwright
+- Docker + Nginx + Kamal
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `npm test` | Run unit/component tests (Vitest) |
+| `npm run test:e2e` | Run end-to-end tests (Playwright) |
+| `npm run test:e2e:ui` | Run e2e tests with Playwright UI |
+| `npm run lint` | Lint with ESLint |
+| `npm run format` | Format with Prettier |
+| `npm run typecheck` | Run TypeScript type checking |
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+## Project Structure
+
+```
+src/
+  components/     # Reusable UI components
+  hooks/          # Custom React hooks
+  pages/          # Page-level components
+  types/          # TypeScript type definitions
+  utils/          # Utility functions and calculations
+  data/           # Mock/seed data
+tests/
+  components/     # Component tests
+  hooks/          # Hook tests
+  pages/          # Page tests
+  utils/          # Utility tests
+  e2e/            # Playwright end-to-end tests
+```
+
+## Deployment
+
+Deployed to a Hetzner VPS via Kamal with a multi-stage Docker build (Node → Nginx). SSL is handled automatically by kamal-proxy via Let's Encrypt.
+
+```bash
+kamal setup    # First deploy
+kamal deploy   # Subsequent deploys
 ```
