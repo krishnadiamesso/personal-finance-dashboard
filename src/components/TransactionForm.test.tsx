@@ -54,4 +54,53 @@ describe("TransactionForm", () => {
       }),
     );
   });
+
+  it("populates the form and updates an existing transaction ", async () => {
+    const user = userEvent.setup();
+    const onAddTransaction = vi.fn();
+    const onUpdateTransaction = vi.fn();
+
+    const existingTransaction = {
+      id: "transaction-1",
+      description: "Groceries",
+      amount: 12550,
+      type: "expense" as const,
+      category: "food" as const,
+      date: "2026-11-15",
+    };
+
+    render(
+      <TransactionForm
+        transaction={existingTransaction}
+        onAddTransaction={onAddTransaction}
+        onUpdateTransaction={onUpdateTransaction}
+      />,
+    );
+
+    // Verify existing values populate the form
+    expect(screen.getByLabelText("Description")).toHaveProperty("value", "Groceries");
+    expect(screen.getByLabelText("Amount")).toHaveProperty("value", "125.50");
+    expect(screen.getByLabelText("Date")).toHaveProperty("value", "2026-11-15");
+
+    // Change the description and amount
+    await user.clear(screen.getByLabelText("Description"));
+    await user.type(screen.getByLabelText("Description"), "Weekly Groceries");
+
+    await user.clear(screen.getByLabelText("Amount"));
+    await user.type(screen.getByLabelText("Amount"), "150.00");
+
+    await user.click(screen.getByRole("button", { name: "Edit Transaction" }));
+
+    expect(onUpdateTransaction).toHaveBeenCalledExactlyOnceWith({
+      id: "transaction-1",
+      description: "Weekly Groceries",
+      amount: 15000,
+      type: "expense",
+      category: "food",
+      date: "2026-11-15",
+    });
+
+    // Editing must not create a new transaction
+    expect(onAddTransaction).not.toHaveBeenCalled();
+  });
 });
