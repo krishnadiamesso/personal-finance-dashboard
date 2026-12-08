@@ -103,4 +103,83 @@ describe("TransactionForm", () => {
     // Editing must not create a new transaction
     expect(onAddTransaction).not.toHaveBeenCalled();
   });
+
+  it("submits a valid income transaction", async () => {
+    const user = userEvent.setup();
+    const onAddTransaction = vi.fn();
+
+    render(<TransactionForm onAddTransaction={onAddTransaction} onUpdateTransaction={vi.fn()} />);
+
+    await user.type(screen.getByLabelText("Description"), "Freelance project");
+    await user.type(screen.getByLabelText("Amount"), "1250.00");
+    await user.selectOptions(screen.getByLabelText("Type"), "income");
+    await user.selectOptions(screen.getByLabelText("Category"), "freelance");
+    await user.type(screen.getByLabelText("Date"), "2026-11-20");
+
+    await user.click(screen.getByRole("button", { name: "Add Transaction" }));
+
+    expect(onAddTransaction).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        description: "Freelance project",
+        amount: 125000,
+        type: "income",
+        category: "freelance",
+        date: "2026-11-20",
+      }),
+    );
+  });
+
+  it("switches categories when changing transaction type", async () => {
+    const user = userEvent.setup();
+
+    render(<TransactionForm onAddTransaction={vi.fn()} onUpdateTransaction={vi.fn()} />);
+
+    const categorySelect = screen.getByLabelText("Category");
+
+    // Default is expense with food categories
+    expect(categorySelect).toHaveProperty("value", "food");
+
+    await user.selectOptions(screen.getByLabelText("Type"), "income");
+
+    // Should switch to salary (first income category)
+    expect(categorySelect).toHaveProperty("value", "salary");
+
+    const options = Array.from(categorySelect.querySelectorAll("option")).map((o) => o.value);
+    expect(options).toContain("salary");
+    expect(options).toContain("freelance");
+    expect(options).not.toContain("food");
+    expect(options).not.toContain("housing");
+  });
+
+  it("resets form fields after successful submission", async () => {
+    const user = userEvent.setup();
+
+    render(<TransactionForm onAddTransaction={vi.fn()} onUpdateTransaction={vi.fn()} />);
+
+    await user.type(screen.getByLabelText("Description"), "Test");
+    await user.type(screen.getByLabelText("Amount"), "10.00");
+    await user.type(screen.getByLabelText("Date"), "2026-12-01");
+
+    await user.click(screen.getByRole("button", { name: "Add Transaction" }));
+
+    expect(screen.getByLabelText("Description")).toHaveProperty("value", "");
+    expect(screen.getByLabelText("Amount")).toHaveProperty("value", "");
+    expect(screen.getByLabelText("Date")).toHaveProperty("value", "");
+  });
+
+  it("shows an error for a negative amount", async () => {
+    const user = userEvent.setup();
+
+    render(<TransactionForm onAddTransaction={vi.fn()} onUpdateTransaction={vi.fn()} />);
+
+    await user.type(screen.getByLabelText("Description"), "Test");
+    await user.type(screen.getByLabelText("Amount"), "-5");
+    await user.type(screen.getByLabelText("Date"), "2026-12-01");
+
+    await user.click(screen.getByRole("button", { name: "Add Transaction" }));
+
+    expect(
+      screen.getByText("Enter a valid amount greater than zero (up to 2 decimal places)"),
+    ).toBeDefined();
+  });
 });

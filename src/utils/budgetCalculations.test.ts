@@ -138,4 +138,15 @@ describe("calculateBudgetPercentage", () => {
 
     expect(calculateBudgetPercentage(budget, overspending)).toBe(120);
   });
+
+  it("returns zero when the budget limit is zero", () => {
+    const zeroBudget: Budget = {
+      id: "budget-zero",
+      category: "food",
+      limit: 0,
+      month: "2026-11",
+    };
+
+    expect(calculateBudgetPercentage(zeroBudget, transactions)).toBe(0);
+  });
 });
