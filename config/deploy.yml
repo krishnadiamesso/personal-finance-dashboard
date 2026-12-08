@@ -22,8 +22,6 @@ proxy:
   ssl: true
   host: fintrack.krishnadiamesso.dev
   app_port: 80
-
-healthcheck:
-  path: /
-  port: 80
-  interval: 10
+  healthcheck:
+    path: /
+    interval: 10
